@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card" aria-label="AI image generator">
+        <div class="card-top">
+          <div>
+            <h1>Copilot Image AI</h1>
+            <p class="subtitle">Generate AI images with Puter.js</p>
+          </div>
+          <button id="authBtn" type="button" class="auth-btn">Sign In</button>
+        </div>
+
+        <form id="generatorForm" class="controls" novalidate>
+          <label class="visually-hidden" for="model">Model</label>
+          <select id="model" name="model" required>
+            <option value="gpt-image-1.5">GPT Image 1.5</option>
+            <option value="dall-e-3">DALL-E 3</option>
+            <option value="flux-1-schnell">FLUX.1 Schnell</option>
+          </select>
+
+          <label class="visually-hidden" for="prompt">Prompt</label>
+          <textarea
+            id="prompt"
+            name="prompt"
+            placeholder="Describe your image..."
+            maxlength="1000"
+            required
+          ></textarea>
+
+          <button id="generateBtn" type="submit" onclick="gen(); return false;">
+            <span id="buttonText">Generate</span>
+            <span id="buttonSpinner" class="spinner small hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p id="statusText" class="status" aria-live="polite"></p>
+        <p id="error" class="error hidden" role="alert"></p>
+
+        <div class="preview" id="previewArea">
+          <div id="previewLoading" class="preview-loading hidden" aria-hidden="true">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Generating image...</span>
+          </div>
+          <img id="img" alt="Generated image from prompt" class="hidden" />
+        </div>
+
+        <button id="downloadBtn" type="button" class="download-btn hidden">Download Image</button>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
